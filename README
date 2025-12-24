@@ -1,0 +1,108 @@
+IMPORTANT: HOW TO RUN THE PROGRAM:
+
+
+-Once downloading this folder, you can run the program using the MAKE file (using the GCC COMPILER) by entering these commands:
+
+1)  "make -f MAKE clean"  : This will remove all object and executable files
+2)   "make -f MAKE" : This will allow you to  test the program
+
+
+
+
+Make sure to have the the same version of compiler.
+
+---Here is the version of the COMPILER USED---
+    gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0                                                     <----- I used this one
+    Copyright (C) 2021 Free Software Foundation, Inc.
+------------------------------------------------
+
+
+OR: 
+
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+
+
+**Though i highly recommend you having the GCC COMPILER (Ubuntu WSL), as the MAKE file uses that compiler to run the program.       <----tested and works on this as well
+
+
+
+COMPREHENSIVE TESTING:
+This section will show a series of test that you can conduct, to test all of the required features.
+
+I) Manager Features Testing:
+-Run the program using the MAKE file (or normal command up to you), using the one provided above in HOW TO RUN
+-When starting : The program will moderate the posts using the moderation engine, then prompt you wether you are a MANAGER or not
+-YOU need to input "yes" for our case, then will prompt you for only a USERNAME
+
+-Since a manger cannot register and only login, I provided in "manager.txt", an existing manager, Simply input it's user name when asked (without brackets)   <----
+-After entering the USERNAME, you are logged in, prompted with a WELCOME MESSAGE, and your option menu will be displayed.
+
+1) Resetting moderation content: When you select that option, the banned content (phrases or words) will be cleared: check "banned_words.txt" that should already contain some content, be cleared after you press that option
+
+2) Adding moderation content: You will be prompted to enter a phrase or a word, do so and it will be written in banned_words.txt (check the file)
+
+3) Adding a new manager: You will be promted to enter a USERNAME and REGNumber , once done a new manger that can also login is added, make sure to check "managers.txt" to see the added manager
+
+4)  Getting the name of the  Sample file: This is extra, but basically it will show you the current name of the file that holds the posts
+
+5) Setting the name of the Sample file: You will be Prompted to enter the name of the CURENT SAMPLE FILE (use the previous option to get it), and the NEW NAME that you want to give to the sample file (INCLUDE .txt when renaming!!!)
+
+6) Exiting the program: Smoothly exits, with a dedicated message.
+
+
+
+II) User Features Testing:
+
+-Run the program using the MAKE file (or normal command up to you), using the one provided above in HOW TO RUN
+-When starting : The program will moderate the posts using the moderation engine, then prompt you wether you are a MANAGER or not
+-YOU need to input "no" for our case, then will prompt you for only a USERNAME
+
+-IF YOU WANT TO TRY THE LOGIN: Enter a username that already exists in the provided "users.txt"   (WITHOUT BRACKETS)
+-IF YOU WANT TO TEST THE REGISTRATION: Enter a unique username of your choice (charactes, whitespaces or anything you want) , then a registration number.
+-After entering the USERNAME, you are logged in, prompted with a WELCOME MESSAGE, and your option menu will be displayed:
+
+1) Write or read post: A sebmenue will open where you can either read or write a post:
+    a)Write a post: you will be prompted to write a post of max 140 characters, once done, it will be appended in the sample file  that contatins the posts(it depends on the name you gave it), at the end of it with your USERID, a randomly generated POSTID of 10 numbers, post content, date and time and hour, in one line (the given format)
+    
+    b) Read a post: Will randomly display a post from the sample file with its ID and the ID of the user that wrote it , where you can select "Read another post", or "Report the post" or EXIT and return to the menu of options
+
+
+    VERY IMPORTANT CONSIDERATION: Since in the assignment we can only report posts, that mean that the reputation score can only decrease, i created my own report system:
+    Basically, when a post is written (and never been reported), it's going to be added in the sample file, with a default reputation score of 100.
+    WHEN BEING REPORTED however they are going to be added in reported.txt , where you will have them stored in this format: 
+    
+    (REG NO OF of the user that wrote it) (POST ID) (MODERATION SCORE OF THAT POST)
+
+    Where each time the post is reported by a user, it loses 5 points (when first reported and written in reported.txt, it's reputation score will be 95);
+    
+    ***You will see that later, but when checking statistics or displaying them, the program will look in reported.txt first, if a post is found, it's going to retrieve it's reputation score, and when detacting it again in the SAMPLEFILE, it's going to ignore it, since it has been reported***
+
+2) View statisctics: The program will look and display the statistics of the displayed user: reputation score, average, number of posts moderated and posted etc...
+If you have a reported post, it's going to take its reputation score from reported.txt, and skip it from the sample file (The program will check if the post ID linked to the USER ID of yours, has been already in reported.txt or not)
+
+3) Display top 10 most problematic users: Display 10 most problematic users of USERS.TXT, if you have less than 10, well its only going to display them. The followed logic is the one of the assignment
+
+4) Exit the program: Smoothly exits with a conform message.
+
+
+KEY CONSIDERATIONS:
+
+-The report system was explained in the testing of the report feature above in "II) User Features Testing"
+-To allow whitespaces in user name, i used a simple approach of including brackets when storing them in "user.txt" and "managers.txt", which makes its parsing easier
+-I've used 2 custom iterators in ReadPost class, once wrapped around a mutlimap, and one around a Linked List.
+
+The reason for that is because the assignment mentioned in the challenge: "An iterator that behaves like a linked list", the provided data structure in ReadPost was a multimap that holds the usersID and the POST, which is logic; BUT if an iterator is being used on it, it cannot hold reference for the "next element" since a multimap has a tree stucture, and is not linear as a list. 
+So the iterator can "navigate through it", but not "hold reference of the ACTUAL next element" since a multimap has its own internal ordering.
+
+The assignment mentioned to keep the Defintion as it is, but we can add to it, and the choice of the multimap data structure was justified, so I kept it, and built a custom Iterator around it, and to get rid of all confusion or nuance, i've added a list member that holds the postIDs of the logged in user, and built and iterator around it, fully fulfilling that criteria of "navigating through it, while each element holds a reference ot it's next".
+
+The linked list Iterator has been used in the "display 10 most problematic users" as required in the challenge, and the one built around the multi map in some of the ReadPost member functions.
+
+
+-You will see two users "Nadjib" and "K" thant have 0 reputation score both but "Nadjib" has 1 moderated post, when you display top 10 problematic user, you will notice that this the tie is broken becuase of the number of moderated posts
+
+
+
+
+

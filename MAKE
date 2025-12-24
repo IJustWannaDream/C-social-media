@@ -1,0 +1,18 @@
+# Define compiler and flags
+CC = gcc
+CXXFLAGS = -lstdc++  # Link with the C++ standard library
+
+# Default target: build and run the program
+main: main.o
+	$(CC) main.o -o main $(CXXFLAGS)  # Link object files into an executable and include stdc++
+	./main  # Run the program
+
+# Compile main.cpp into main.o
+main.o: main.cpp
+	$(CC) $(CXXFLAGS) -c main.cpp  # Compile main.cpp to main.o
+
+# Clean up: remove object files and executable
+clean:
+	rm -f main.o main  # Remove object files and executable
+
+.PHONY: clean  # Declares 'clean' as a special target
